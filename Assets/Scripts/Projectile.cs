@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UIElements;
 
 [RequireComponent(typeof(BoxCollider2D))]
-public class Projectile : MonoBehaviour
+public class Projectile : MonoBehaviour, IModifiable
 {
     [SerializeField] private LayerMask hitMask;
     [SerializeField] private float maxLifetime = 5f;
@@ -82,7 +82,25 @@ public class Projectile : MonoBehaviour
         return damage;
     }
 
+    public int SetDamage(int dmg)
+    {
+        damage = dmg;
+        return damage;
+    }
 
+    public float GetProjectileSpeed()
+    {
+        return speed;
+    }
 
+    public float SetProjectileSpeed(float spd)
+    {
+        speed = spd;
+        return speed;
+    }
 
+    public void ApplyMod(Operations e, float ModValue)
+    {
+        throw new System.NotImplementedException();
+    }
 }

@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Rigidbody2D))]
-public class PlayerMovement : MonoBehaviour
+public class PlayerMovement : MonoBehaviour, IModifiable
 {
     [SerializeField] private PlayerInput playerInput;
     [SerializeField] private float speed = 10f;
@@ -47,5 +47,10 @@ public class PlayerMovement : MonoBehaviour
     {
         Vector2 delta = moveInput * speed * Time.fixedDeltaTime;
         rb.MovePosition(rb.position + delta);
+    }
+
+    public void ApplyMod(Operations e, float ModValue)
+    {
+        throw new System.NotImplementedException();
     }
 }

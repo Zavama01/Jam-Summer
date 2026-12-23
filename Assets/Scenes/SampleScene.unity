@@ -215,6 +215,18 @@ PrefabInstance:
       propertyPath: hitboxSize.y
       value: 1.2
       objectReference: {fileID: 0}
+    - target: {fileID: 1284706052196154872, guid: dc7c89c56637e75499e81561daa6bd66, type: 3}
+      propertyPath: _boxes.Array.data[0].size.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1284706052196154872, guid: dc7c89c56637e75499e81561daa6bd66, type: 3}
+      propertyPath: _boxes.Array.data[0].size.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1284706052196154872, guid: dc7c89c56637e75499e81561daa6bd66, type: 3}
+      propertyPath: _boxes.Array.data[0].localOffset.y
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4831819086559300637, guid: dc7c89c56637e75499e81561daa6bd66, type: 3}
       propertyPath: m_CollisionDetection
       value: 0

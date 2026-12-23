@@ -1,10 +1,12 @@
 using UnityEngine;
 
-public class PlayerLife : MonoBehaviour, IDamageable
+public class PlayerLife : MonoBehaviour, IDamageable, IModifiable
 {
     [SerializeField] private LayerMask projectileMask;
     [SerializeField] private Vector2 hitboxSize = Vector2.one;
     [SerializeField] private int maxHealth = 3;
+
+    private bool doubleDamageDebuff = false;
     private int currentHealth;
 
     void Awake()
@@ -57,4 +59,15 @@ public class PlayerLife : MonoBehaviour, IDamageable
         EventBus<HeartsPayload>.Raise("OnHeartUpdate", new HeartsPayload { hearts_number = currentHealth });
     }
 
+    private void OnModApplied(IEventPayload payload)
+    {
+        float value = ((ModPayload)payload).value;
+        Operations op = ((ModPayload)payload).op;
+        ApplyMod(op, value);
+    }
+
+    public void ApplyMod(Operations op, float ModValue)
+    {
+        // fai uno switch case con le operazioni e poi inserisci il calcolo
+    }
 }
