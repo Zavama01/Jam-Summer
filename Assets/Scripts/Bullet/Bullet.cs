@@ -2,17 +2,18 @@ using UnityEngine;
 using UnityEngine.UIElements;
 
 [RequireComponent(typeof(BoxCollider2D))]
-public class Projectile : MonoBehaviour, IModifiable
+public class Bullet : MonoBehaviour, IModifiable
 {
     [SerializeField] private LayerMask hitMask;
     [SerializeField] private float maxLifetime = 5f;
     [SerializeField] private float skin = 0.01f;
-    [SerializeField] private int damage;
+    [SerializeField] private BulletStats stats;
 
-    
+    // il danno è separato dall'SO del Bullet perchè ho bisogno che il valore sia diverso (e possa cambiare) per ogni bullet (a runtime)
+    [SerializeField] private int bulletDamage;
+
 
     private Vector2 _direction;
-    private float speed;
     private BoxCollider2D boxCol;
     private float lifeTimer;
 
@@ -21,7 +22,7 @@ public class Projectile : MonoBehaviour, IModifiable
     public void Initialize(Vector2 newDirection, float newSpeed)
     {
         _direction = newDirection.normalized;
-        speed = newSpeed;
+        stats.speed = newSpeed;
         lifeTimer = 0f;
     }
 
@@ -40,7 +41,7 @@ public class Projectile : MonoBehaviour, IModifiable
             return;
         }
 
-        Vector2 movement = _direction * speed * Time.deltaTime;
+        Vector2 movement = _direction * stats.speed * Time.deltaTime;
         float distance = movement.magnitude;
 
         RaycastHit2D hit = Physics2D.BoxCast(
@@ -57,10 +58,7 @@ public class Projectile : MonoBehaviour, IModifiable
             if(hit.collider.CompareTag("Player"))
 {
                 Debug.Log("Colpito il player");
-                EventBus<ProjectilePayload>.Raise("OnPlayerHit", new ProjectilePayload { projectileDamage = damage });
-
-                //crea un ProjecftilePayload al posto di questo empty e mettici il danno dentro
-                //poi modifica la classe playerlife e lascia solo la roba relativa ell'evento
+                EventBus<ProjectilePayload>.Raise("OnPlayerHit", new ProjectilePayload { projectileDamage = bulletDamage });
 
             }
             gameObject.SetActive(false);
@@ -73,30 +71,35 @@ public class Projectile : MonoBehaviour, IModifiable
 
     public void Deflect(Vector2 newDirection)
     {
+        if(stats.isDamageBuffActive == true)
+        {
+            SetDamage(stats.damageBuff);
+        }
+
         _direction = newDirection.normalized;
         gameObject.layer = LayerMask.NameToLayer("Deflect");
     }
 
     public int GetDamage()
     {
-        return damage;
+        return bulletDamage;
     }
 
     public int SetDamage(int dmg)
     {
-        damage = dmg;
-        return damage;
+        bulletDamage = dmg;
+        return bulletDamage;
     }
 
     public float GetProjectileSpeed()
     {
-        return speed;
+        return stats.speed;
     }
 
     public float SetProjectileSpeed(float spd)
     {
-        speed = spd;
-        return speed;
+        stats.speed = spd;
+        return stats.speed;
     }
 
     public void ApplyMod(Operations e, float ModValue)

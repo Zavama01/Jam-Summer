@@ -5,7 +5,8 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour, IModifiable
 {
     [SerializeField] private PlayerInput playerInput;
-    [SerializeField] private float speed = 10f;
+
+    [SerializeField] private PlayerStats stats;
 
     private InputAction moveAction;
     private Rigidbody2D rb;
@@ -45,7 +46,7 @@ public class PlayerMovement : MonoBehaviour, IModifiable
 
     private void FixedUpdate()
     {
-        Vector2 delta = moveInput * speed * Time.fixedDeltaTime;
+        Vector2 delta = moveInput * stats.speed * Time.fixedDeltaTime;
         rb.MovePosition(rb.position + delta);
     }
 

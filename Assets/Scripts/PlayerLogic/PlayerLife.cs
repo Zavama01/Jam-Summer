@@ -4,14 +4,14 @@ public class PlayerLife : MonoBehaviour, IDamageable, IModifiable
 {
     [SerializeField] private LayerMask projectileMask;
     [SerializeField] private Vector2 hitboxSize = Vector2.one;
-    [SerializeField] private int maxHealth = 3;
 
-    private bool doubleDamageDebuff = false;
+    [SerializeField] private PlayerStats stats;
+
     private int currentHealth;
 
     void Awake()
     {
-        currentHealth = maxHealth;
+        currentHealth = stats.maxHealth;
     }
 
     private void OnEnable()
@@ -47,7 +47,6 @@ public class PlayerLife : MonoBehaviour, IDamageable, IModifiable
 
         currentHealth -= damage;
 
-        // evento per aggiornare la UI
 
         if (currentHealth < 0)
         {
@@ -57,13 +56,6 @@ public class PlayerLife : MonoBehaviour, IDamageable, IModifiable
         }
 
         EventBus<HeartsPayload>.Raise("OnHeartUpdate", new HeartsPayload { hearts_number = currentHealth });
-    }
-
-    private void OnModApplied(IEventPayload payload)
-    {
-        float value = ((ModPayload)payload).value;
-        Operations op = ((ModPayload)payload).op;
-        ApplyMod(op, value);
     }
 
     public void ApplyMod(Operations op, float ModValue)

@@ -140,7 +140,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   playerInput: {fileID: 8981593483292572678}
-  speed: 10
+  stats: {fileID: 11400000, guid: ae50d4c8cf100a44b9e5a232a5d17c2c, type: 2}
 --- !u!50 &4831819086559300637
 Rigidbody2D:
   serializedVersion: 5
@@ -213,7 +213,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   hitboxSize: {x: 1.5, y: 1.5}
-  maxHealth: 3
+  stats: {fileID: 11400000, guid: ae50d4c8cf100a44b9e5a232a5d17c2c, type: 2}
 --- !u!61 &-6401093850298534686
 BoxCollider2D:
   m_ObjectHideFlags: 0

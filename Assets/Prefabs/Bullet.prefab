@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6860975578552200700}
   - component: {fileID: 4783596566387324371}
   m_Layer: 7
-  m_Name: Projectile
+  m_Name: Bullet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -148,12 +148,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 3906801152463537494}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bd94cd8e6052f2b489be1586f9fbe64e, type: 3}
+  m_Script: {fileID: 11500000, guid: ed23b820439d40d46a5fbff5d10b1830, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Projectile
   hitMask:
     serializedVersion: 2
-    m_Bits: 832
-  maxLifetime: 10
+    m_Bits: 0
+  maxLifetime: 5
   skin: 0.01
-  damage: 1
+  damage: 0

@@ -123,7 +123,7 @@ public class PlayerDeflectBoxes : MonoBehaviour
             {
                 Debug.Log($"Dentro al box: {hit.name}");
 
-                if (hit.TryGetComponent(out Projectile projectile))
+                if (hit.TryGetComponent(out Bullet projectile))
                 {
                     projectile.Deflect(worldDeflectDirection);
                     hitSomething = true;

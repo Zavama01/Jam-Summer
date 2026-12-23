@@ -6,23 +6,30 @@ public class Room : MonoBehaviour
     [SerializeField] private Operations op;
     [SerializeField] private float value;
 
+    [SerializeField] private string obj_to_modify;
+
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        // controllo che sia il player ad aver fatto collisione e chimao l'interfaccia
+        if (collision != null && collision.gameObject.layer == LayerMask.NameToLayer("Player"))
+        {
+            //evento che avvisa il manager dei buff/nerf
+            // l'evento contiene l'oggetto (player o bullet) a cui far fare la modifica delle stats + l'operazione 
+            // il manager ha un riferimento ad entrambi e chiama l'applyMod che va a modificare gli SO
+ 
+        }
+    }
+
     private void OnEnable()
     {
-        
+
     }
 
     private void OnDisable()
     {
-        
+
     }
-
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        //eventBus per comunicare avvenuto buff/nerf quando il player entra nella stanza
-
-        // IL PROBLEMA E' CHE L'EVENTO LO MANDI A TUTTI QUANDO INVECE DOVRESTI MANDARLO SOLO ALLO SCRIPT INTERESSATO DA QUELLA MODIFICA
-    }
-
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Shooter : MonoBehaviour, IDamageable, ISeflDestroy
 {
-    [SerializeField] private Projectile projectilePrefab;
+    [SerializeField] private Bullet projectilePrefab;
 
     [Header("Shooting")]
     [SerializeField] private Vector2 shootDirection = Vector2.right;
@@ -42,7 +42,7 @@ public class Shooter : MonoBehaviour, IDamageable, ISeflDestroy
     {
         Vector3 spawnOffset = transform.right * 1f;
 
-        Projectile projectile = Instantiate(
+        Bullet projectile = Instantiate(
             projectilePrefab,
             transform.position + spawnOffset,
             Quaternion.identity
@@ -65,7 +65,7 @@ public class Shooter : MonoBehaviour, IDamageable, ISeflDestroy
         if (hit == null)
             return;
 
-        if (hit.TryGetComponent(out Projectile projectile))
+        if (hit.TryGetComponent(out Bullet projectile))
         {
             TakeDamage(projectile.GetDamage());
             
